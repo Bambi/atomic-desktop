@@ -23,6 +23,7 @@ COPR_REPOS=(
   erikreider/SwayNotificationCenter
   errornointernet/packages
   tofik/nwg-shell 
+  ldivizio/sway-desktop
 )
 for repo in "${COPR_REPOS[@]}"; do
   sudo dnf copr enable -y "$repo" 2>&1 || { printf "%s - Failed to enable necessary copr repos\n" "${ERROR}"; exit 1; }
@@ -93,6 +94,9 @@ packages=(
   # Other
   "gum"
   "matugen"
+  "mako"
+  "walker"
+  "elephant"
 )
 
 dnf install --assumeyes --skip-unavailable "${packages[@]}"
